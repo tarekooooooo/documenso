@@ -14,6 +14,7 @@ export const SignaturePadType = ({ className, value, defaultValue, onChange }: S
   const { t } = useLingui();
 
   const $isDirty = useRef(false);
+
   // Colors don't actually work for text.
 
   useEffect(() => {
@@ -22,13 +23,13 @@ export const SignaturePadType = ({ className, value, defaultValue, onChange }: S
       onChange(defaultValue);
     }
   }, [defaultValue, value, onChange]);
-
   return (
     <div className={cn('flex h-full w-full items-center justify-center', className)}>
       <input
         data-testid="signature-pad-type-input"
         placeholder={t`Type your signature`}
-        className="w-full bg-transparent px-4 text-center font-signature text-7xl text-foreground placeholder:text-4xl focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+        title={value}
+        className={cn('w-full min-w-0 bg-transparent px-4 text-center font-signature text-foreground placeholder:text-4xl focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0', (value?.length ?? 0) > 20 ? 'text-4xl' : (value?.length ?? 0) > 12 ? 'text-5xl' : 'text-7xl')}
         // style={{ color: selectedColor }}
         value={value}
         onChange={(event) => {
