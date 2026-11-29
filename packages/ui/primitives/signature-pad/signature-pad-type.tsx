@@ -14,7 +14,6 @@ export const SignaturePadType = ({ className, value, defaultValue, onChange }: S
   const { t } = useLingui();
 
   const $isDirty = useRef(false);
-
   // Colors don't actually work for text.
 
   useEffect(() => {
@@ -23,6 +22,7 @@ export const SignaturePadType = ({ className, value, defaultValue, onChange }: S
       onChange(defaultValue);
     }
   }, [defaultValue, value, onChange]);
+
   return (
     <div className={cn('flex h-full w-full items-center justify-center', className)}>
       <input
