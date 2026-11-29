@@ -68,7 +68,7 @@ export const EnvelopeRendererFileSelector = ({
   const { envelopeItems, currentEnvelopeItem, setCurrentEnvelopeItem } = useCurrentEnvelopeRender();
 
   return (
-    <ScrollArea className={cn('h-fit w-full flex-shrink-0 px-4 pt-4 pb-1.5', className)}>
+    <ScrollArea className={cn('h-fit w-full min-w-0 flex-shrink-0 px-4 pt-4 pb-1.5', className)}>
       <div className="flex w-max space-x-2 pb-2.5">
         {envelopeItems.map((doc, i) => (
           <EnvelopeItemSelector
