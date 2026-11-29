@@ -330,7 +330,7 @@ export const EnvelopeEditorFieldsPage = () => {
       <ContentSettingsFormProvider content={selectedContent ?? null}>
         <div className="relative flex h-full">
           <div
-            className="flex h-full w-full flex-col overflow-x-auto overflow-y-auto px-2"
+            className="flex h-full min-w-0 flex-1 flex-col overflow-y-auto px-2"
             ref={scrollableContainerRef}
           >
             {/* Horizontal envelope item selector */}
